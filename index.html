@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>System Critical Error</title>
+    <style>
+        body {
+            background-color: black;
+            color: #00FF00;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column-reverse;
+        }
+
+        #terminal {
+            white-space: pre-wrap;
+            line-height: 1.2;
+        }
+
+        .warning {
+            color: red;
+            font-weight: bold;
+            text-decoration: blink;
+        }
+
+        .info {
+            color: cyan;
+        }
+
+        /* Scanline Effekt */
+        body::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="terminal"></div>
+
+    <script>
+        const terminal = document.getElementById('terminal');
+        const phrases = [
+            "> Initializing kernel exploit...",
+            "> Bypassing firewall...",
+            "> Accessing /root/sys/private_keys...",
+            "> WARNING: Intrusion detection system triggered!",
+            "> Redirecting packets through proxy: 192.168.1.104",
+            "> Downloading user_data.db... [24%]",
+            "> Downloading user_data.db... [57%]",
+            "> Downloading user_data.db... [99%]",
+            "> Encryption key: 0x8F3A2B1C",
+            "> Remote connection established to: 45.77.12.189",
+            "> CRITICAL: Memory dump in progress...",
+            "> DELETING SYSTEM32... [PENDING]",
+            "> Overriding hardware safety protocols..."
+        ];
+
+        function addLine() {
+            const line = document.createElement('div');
+            const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+            
+            if (randomPhrase.includes("WARNING") || randomPhrase.includes("CRITICAL")) {
+                line.className = 'warning';
+            } else if (randomPhrase.includes("established")) {
+                line.className = 'info';
+            }
+
+            line.textContent = `[${new Date().toLocaleTimeString()}] ${randomPhrase}`;
+            terminal.appendChild(line);
+
+            // Lösche alte Zeilen, um Performance zu sparen
+            if (terminal.childNodes.length > 50) {
+                terminal.removeChild(terminal.firstChild);
+            }
+
+            // Zufällige Geschwindigkeit für Realismus
+            setTimeout(addLine, Math.random() * 300 + 50);
+        }
+
+        addLine();
+    </script>
+</body>
+</html>
